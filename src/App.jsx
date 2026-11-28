@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { MotionConfig, motion, useScroll, useSpring } from "framer-motion";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
@@ -12,6 +13,41 @@ import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 
 export default function App() {
+    useEffect(() => {
+    let cancelled = false;
+    let timer;
+
+    const scrollToInitialSection = async () => {
+      await document.fonts.ready;
+      if (cancelled || !window.location.hash) return;
+
+      timer = window.setTimeout(() => {
+        const id = decodeURIComponent(
+          window.location.hash.slice(1)
+        );
+        const section = document.getElementById(id);
+        if (!section) return;
+
+        window.scrollTo({
+          top: Math.max(
+            0,
+            section.getBoundingClientRect().top +
+              window.scrollY -
+              84
+          ),
+          behavior: "instant",
+        });
+      }, 150);
+    };
+
+    scrollToInitialSection();
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, []);
+  
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 22, mass: 0.4 });
 
