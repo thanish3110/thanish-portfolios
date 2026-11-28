@@ -39,7 +39,28 @@ export default function Navbar() {
     return () => document.removeEventListener('keydown', closeOnEscape);
   }, []);
 
-  const closeMobile = () => setMobileOpen(false);
+  const closeMobile = (event, id) => {
+  event.preventDefault();
+  setMobileOpen(false);
+
+  window.setTimeout(() => {
+    const section = document.getElementById(id);
+    if (!section) return;
+
+    window.history.replaceState(null, "", `#${id}`);
+
+    const top =
+      section.getBoundingClientRect().top + window.scrollY - 84;
+
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+        .matches ? "instant" : "smooth",
+    });
+
+    setActive(id);
+  }, 300);
+};
 
   return (
     <header
@@ -123,7 +144,7 @@ export default function Navbar() {
                 <li key={id}>
                   <a
                     href={`#${id}`}
-                    onClick={closeMobile}
+                    onClick={(event) => closeMobile(event, id)}
                     className={`block rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${
                       active === id ? "bg-white/[0.07] text-white" : "text-slate-400 hover:text-white"
                     }`}
