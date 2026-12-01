@@ -94,11 +94,11 @@ export default function About() {
               <div className="my-6 h-px bg-white/[0.07]" aria-hidden="true" />
 
               {/* Highlights */}
-              <div className="grid grid-cols-4 gap-3 text-center">
+              <div className="grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
                 {personal.highlights.map((item) => (
                   <div key={item.label} className="rounded-xl border border-white/[0.07] bg-white/[0.03] px-2 py-3.5">
                     <p className="font-display text-xl font-bold text-white sm:text-2xl">{item.value}</p>
-                    <p className="mt-1 text-[10px] leading-tight font-medium tracking-wide text-slate-500 uppercase sm:text-[11px]">
+                    <p className="mt-1 break-words text-[10px] leading-relaxed font-medium text-slate-500 uppercase sm:text-[11px]">
                       {item.label}
                     </p>
                   </div>
